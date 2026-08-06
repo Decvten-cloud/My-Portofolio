@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Portfolio | Faiq Octavian",
   description: "A Backend Developer Personal Portfolio",
+  viewport: "width=device-width, initial-scale=1",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

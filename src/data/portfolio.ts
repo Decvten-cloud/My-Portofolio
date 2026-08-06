@@ -96,7 +96,7 @@ export const experience = [
   {
     role: "Freelance Web Developer",
     company: "Independent Client",
-    period: "2025",
+    period: "2026",
     details:
       "Developed a website integrating a machine learning prediction model based on client requirements and deployed the application for real-world use.",
   },
