@@ -54,41 +54,100 @@ export const skills = {
 
 export const featuredProjects = [
   {
-  slug: "pos-toko-app",
+    slug: "pos-toko-app",
 
-  title: "POS Toko App",
+    title: "POS Toko App",
 
-  summary:
-    "Offline Point of Sale application built for small retail stores to simplify inventory and sales management.",
+    summary:
+      "Offline Point of Sale application built for small retail stores to simplify inventory and sales management.",
 
-  description:
-    "A Flutter-based mobile application that helps small businesses manage products, sales transactions, debt tracking, profit calculations, and inventory without requiring an internet connection.",
+    description:
+      "A Flutter-based mobile application that helps small businesses manage products, sales transactions, debt tracking, profit calculations, and inventory without requiring an internet connection.",
 
-  problem:
-    "Many small stores still rely on handwritten notes or spreadsheets, making inventory tracking and daily sales management inefficient.",
+    problem:
+      "Many small stores still rely on handwritten notes or spreadsheets, making inventory tracking and daily sales management inefficient.",
 
-  solution:
-    "Developed an offline-first Flutter application using SQLite that centralizes product management, sales recording, debt tracking, and reporting in a single mobile application.",
+    solution:
+      "Developed an offline-first Flutter application using SQLite that centralizes product management, sales recording, debt tracking, and reporting in a single mobile application.",
 
-  stack: [
-    "Flutter",
-    "Dart",
-    "SQLite",
-  ],
+    stack: [
+      "Flutter",
+      "Dart",
+      "SQLite",
+    ],
 
-  challenge:
-    "Designing the application architecture while keeping inventory data consistent across multiple screens and transactions.",
+    challenge:
+      "Designing the application architecture while keeping inventory data consistent across multiple screens and transactions.",
 
-  lesson:
-    "Learned how to organize larger Flutter projects, separate business logic from UI, and design efficient local databases.",
+    lesson:
+      "Learned how to organize larger Flutter projects, separate business logic from UI, and design efficient local databases.",
 
-  impact:
-    "Provides small business owners with an easy-to-use offline POS system for managing daily operations.",
+    impact:
+      "Provides small business owners with an easy-to-use offline POS system for managing daily operations.",
 
-  repo:
-    "https://github.com/Decvten-cloud/POS-Toko_app",
+    repo:
+      "https://github.com/Decvten-cloud/POS-Toko_app",
 
-  live: ""
+    live: "",
+    image: "/logo/cart.jpeg",
+    language: "Dart",
+  },
+
+  {
+    slug: "freshcart",
+    title: "FreshCart",
+    summary: "Online grocery shopping application with product browsing, cart management and ordering.",
+    description:
+      "FreshCart is a full-stack grocery shopping platform that lets users browse products, manage carts, and place orders. It includes authentication, product catalog management, and order processing.",
+    problem: "Local grocery stores lack an easy-to-use online storefront to reach customers and manage orders efficiently.",
+    solution:
+      "Built a web application with a product catalog, user authentication, and shopping cart + checkout flow to streamline online grocery sales.",
+    stack: ["Dart", "Flutter", "Firebase"],
+    challenge: "Designing smooth ordering flows and managing product availability in real-time.",
+    lesson: "Improved skills in full-stack app structuring and managing user flows in commerce apps.",
+    impact: "Enables online ordering for grocery businesses and a better shopping experience for customers.",
+    repo: "https://github.com/Decvten-cloud/FreshCart",
+    live: "",
+    image: "/logo/flutter.png",
+    language: "Dart",
+  },
+
+  {
+    slug: "helpinghands",
+    title: "HelpingHands",
+    summary: "A community donation platform for creating and contributing to crowdfunding campaigns.",
+    description:
+      "HelpingHands is a full-stack donation platform inspired by community crowdfunding sites. Users can create accounts, browse campaigns, and contribute securely.",
+    problem: "Community fundraisers often lack an easy, secure platform to collect and manage donations online.",
+    solution:
+      "Implemented a platform with campaign creation, donation tracking, and secure payment workflows to simplify community fundraising.",
+    stack: ["HTML", "CSS", "JavaScript", "Backend"],
+    challenge: "Handling fund flows securely and presenting clear campaign information to donors.",
+    lesson: "Gained experience integrating payment flows and designing trust-focused UI for donations.",
+    impact: "Makes it simple for communities to launch campaigns and collect donations effectively.",
+    repo: "https://github.com/Decvten-cloud/HelpingHands",
+    live: "",
+    image: "/logo/HelpingHands.png",
+    language: "HTML/CSS/Python",
+  },
+
+  {
+    slug: "tb-predictions",
+    title: "TB Predictions",
+    summary: "A decision-tree based TB prediction website built with Flask and SQLite.",
+    description:
+      "TB Predictions is a web application that uses a decision tree model to help predict tuberculosis risk based on user inputs, implemented with Flask and SQLite.",
+    problem: "There is a need for simple, accessible tools to help with early TB risk assessment in low-resource settings.",
+    solution:
+      "Built a lightweight web app with a decision-tree model backend to offer quick risk predictions and explanations.",
+    stack: ["Flask", "Python", "SQLite", "HTML"],
+    challenge: "Presenting model predictions clearly while keeping the app lightweight and easy to deploy.",
+    lesson: "Learned to integrate simple ML models into web apps and optimize for small deployments.",
+    impact: "Provides an accessible tool for preliminary TB risk assessment that can aid awareness and referrals.",
+    repo: "https://github.com/Decvten-cloud/TB_Predictions",
+    live: "",
+    image: "/logo/TB.png",
+    language: "Python/HTML",
   },
 ] as const;
 
