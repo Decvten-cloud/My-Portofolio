@@ -34,7 +34,7 @@ export default function Home() {
       <main className="hero-screen">
         <section className="hero-layout">
           <section className="hero-copy">
-            <div className="system-status">SYSTEM.KERNEL :: v2.5.0 ONLINE</div>
+            <div className="system-status">SYSTEM.KERNEL :: v0.1.2 ONLINE</div>
             <h1 className="hero-title">
               Hello, I&apos;m
               <span className="hero-gradient"> Faiq Octavian</span>
@@ -57,6 +57,10 @@ export default function Home() {
                 <span className="icon-github">☷</span>
                 <span>Check out</span>
                 <span className="btn-label">GitHub</span>
+              </a>
+              <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-secondary">
+                <span>View</span>
+                <span className="btn-label">Resume</span>
               </a>
             </div>
 
@@ -107,6 +111,89 @@ export default function Home() {
             </div>
           </aside>
         </section>
+
+        <section className="profile-about-layout">
+          <div id="profile" className="profile-panel">
+            <div className="profile-card">
+              <div className="profile-image-container">
+                <img src={profile.image} alt={profile.name} className="profile-image" />
+                <div className="profile-status-indicator"></div>
+              </div>
+              <div className="profile-details">
+                <div className="profile-row">
+                  <span className="profile-label">OPERATOR</span>
+                  <span className="profile-value">{profile.name}</span>
+                </div>
+                <div className="profile-row">
+                  <span className="profile-label">ROLE</span>
+                  <span className="profile-value">{profile.role}</span>
+                </div>
+                <div className="profile-row">
+                  <span className="profile-label">EMAIL</span>
+                  <span className="profile-value">{profile.email}</span>
+                </div>
+                <div className="profile-row">
+                  <span className="profile-label">STATUS</span>
+                  <span className="profile-value status-active">OPEN</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="about" className="portfolio-sections about-section">
+            <div className="max-w-5xl">
+              <h2 className="about-title">About Me</h2>
+              <p className="about-copy">
+                I&#39;m a motivated and detail-oriented individual currently expanding my expertise in backend development. I have hands-on experience with Python, Laravel, Flutter, and RESTful APIs, and have developed a Point of Sale (POS) system with order tracking. Passionate about software development and continuous learning, I enjoy solving problems and improving my technical skills. I am eager to contribute creativity, strong problem-solving abilities, and a collaborative mindset while growing as a software engineer and delivering meaningful, high-quality solutions.
+              </p>
+            </div>
+
+            <div className="about-grid">
+              <div>
+                <h3 className="mini-title">Language</h3>
+                <div className="language-list">
+                  <div className="language-row">
+                    <span>Indonesia</span>
+                    <span>Native</span>
+                  </div>
+                  <div className="language-row">
+                    <span>English</span>
+                    <span>Fluent</span>
+                  </div>
+                  <div className="language-row">
+                    <span>Sundanese</span>
+                    <span>Native</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between">
+                  <h3 className="mini-title">Skills</h3>
+                </div>
+                <div className="skill-list">
+                  {[
+                    { src: '/logo/vscode.png', alt: 'VS Code' },
+                    { src: '/logo/mysql_PNG23.png', alt: 'MySQL' },
+                    { src: '/logo/dart-300x168.png', alt: 'Dart' },
+                    { src: '/logo/javascript-736400_1280.png', alt: 'JS' },
+                    { src: '/logo/Python-1200x1200.webp', alt: 'Python' },
+                    { src: '/logo/Laravel-Logo.png', alt: 'Laravel' },
+                    { src: '/logo/flutter.png', alt: 'Flutter' },
+                    { src: '/logo/HTML5.webp', alt: 'HTML' },
+                    { src: '/logo/git.jpg', alt: 'Git' },
+                    { src: '/logo/flask.png', alt: 'Flask' },
+                  ].map((skill) => (
+                    <span key={skill.alt} className="skill-logo">
+                      <img src={skill.src} alt={skill.alt} className="w-8 h-8 object-contain" />
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
 
         <section id="projects" className="portfolio-sections">
           <div className="section-head">
@@ -176,106 +263,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="portfolio-sections about-section">
-          <div className="max-w-5xl">
-            <h2 className="about-title">About Me</h2>
-            <p className="about-copy">
-              I&#39;m a motivated and detail-oriented individual currently expanding my expertise in backend development. I have hands-on experience with Python, Laravel, Flutter, and RESTful APIs, and have developed a Point of Sale (POS) system with order tracking. Passionate about software development and continuous learning, I enjoy solving problems and improving my technical skills. I am eager to contribute creativity, strong problem-solving abilities, and a collaborative mindset while growing as a software engineer and delivering meaningful, high-quality solutions.
-            </p>
-          </div>
-
-          <div className="about-grid">
-            <div>
-              <h3 className="mini-title">Language</h3>
-              <div className="language-list">
-                <div className="language-row">
-                  <span>Indonesia</span>
-                  <span>Native</span>
-                </div>
-                <div className="language-row">
-                  <span>English</span>
-                  <span>Fluent</span>
-                </div>
-                <div className="language-row">
-                  <span>Sundanese</span>
-                  <span>Native</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between">
-                <h3 className="mini-title">Skills</h3>
-              </div>
-              <div className="skill-list">
-                {[
-                  { src: '/logo/vscode.png', alt: 'VS Code' },
-                  { src: '/logo/mysql_PNG23.png', alt: 'MySQL' },
-                  { src: '/logo/dart-300x168.png', alt: 'Dart' },
-                  { src: '/logo/javascript-736400_1280.png', alt: 'JS' },
-                  { src: '/logo/Python-1200x1200.webp', alt: 'Python' },
-                  { src: '/logo/Laravel-Logo.png', alt: 'Laravel' },
-                  { src: '/logo/flutter.png', alt: 'Flutter' },
-                  { src: '/logo/HTML5.webp', alt: 'HTML' },
-                  { src: '/logo/git.jpg', alt: 'Git' },
-                  { src: '/logo/flask.png', alt: 'Flask' },
-                ].map((skill) => (
-                  <span key={skill.alt} className="skill-logo">
-                    <img src={skill.src} alt={skill.alt} className="w-8 h-8 object-contain" />
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-
-        <section id="skills" className="portfolio-sections skills-section">
-          <div className="skills-heading">
-            <h2 className="skills-title">Technical Skills - <span>CORE EXPERTISE!</span></h2>
-          </div>
-
-          <div className="skills-filter">
-            {skillsFilters.map((filter) => (
-              <button
-                key={filter.key}
-                className={`skill-filter ${activeSkillFilter === filter.label ? "is-active" : ""}`}
-                onClick={() => setActiveSkillFilter(filter.label)}
-              >
-                {filter.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="skills-grid">
-            {visibleSkills.map((skill) => (
-              <article key={skill} className="skill-tile">
-                <span className="skill-icon">
-                  {skill === "C++" ? "C++" :
-                    skill === "Python" ? "Py" :
-                    skill === "Java" ? "☕" :
-                    skill === "JavaScript" ? "JS" :
-                    skill === "HTML" ? "&lt;/&gt;" :
-                    skill === "CSS" ? "CSS" :
-                    skill === "React.js" ? "⚛" :
-                    skill === "Next.js" ? "N" :
-                    skill === "Express.js" ? "ex" :
-                    skill === "Django" ? "dj" :
-                    skill === "Tailwind CSS" ? "≈" :
-                    skill === "MongoDB" ? "mongo" :
-                    skill === "MySQL" ? "SQL" :
-                    skill === "PostgreSQL" ? "PG" :
-                    skill === "Git" ? "Git" :
-                    skill === "GitHub" ? "GitHub" :
-                    skill === "Postman" ? "Postman" :
-                    skill === "Vercel" ? "V" :
-                    skill}
-                </span>
-                <span className="skill-name">{skill}</span>
-              </article>
-            ))}
-          </div>
-        </section>
 
 
         <section id="contact" className="portfolio-sections contact-section">
