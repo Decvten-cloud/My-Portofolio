@@ -54,7 +54,7 @@ export default function Home() {
 <span class="contact-json-line"><span class="json-key">"email"</span>: <a href="mailto:faiqoctavian@gmail.com" class="json-link">"faiqoctavian@gmail.com"</a>,</span>
 <span class="contact-json-line"><span class="json-key">"socials"</span>: {</span>
 <span class="contact-json-line">  <span class="json-key">"github"</span>: <a href="https://github.com/Decvten-cloud" target="_blank" rel="noreferrer" class="json-link">"@Decvten_cloud"</a>,</span>
-<span class="contact-json-line">  <span class="json-key">"linkedin"</span>: <a href="https://www.linkedin.com/in/mochamad-faiq-octavian-49a4252b3" target="_blank" rel="noreferrer" class="json-link">"@mochamad-faiq-octavian-49a4252b3"</a>,</span>
+<span class="contact-json-line">  <span class="json-key">"linkedin"</span>: <a href="https://www.linkedin.com/in/Faiqoctavian" rel="noreferrer" class="json-link">"@FaiqOctavian"</a>,</span>
 <span class="contact-json-line">  <span class="json-key">"instagram"</span>: <a href="https://instagram.com/faiqoctavian" target="_blank" rel="noreferrer" class="json-link">"@faiqoctavian"</a></span>
 <span class="contact-json-line">},</span>
 <span class="contact-json-line"><span class="json-key">"location"</span>: <a href="https://www.google.com/maps/search/?api=1&query=Yogyakarta+Indonesia" target="_blank" rel="noreferrer" class="json-link">"Yogyakarta, Indonesia"</a></span>
