@@ -274,21 +274,24 @@ export default function Home() {
         </section>
 
         <section id="experience" className="portfolio-sections experience-layout">
-          <div className="experience-card">
+          <div className="experience-header">
             <p className="section-eyebrow">Experience</p>
             <h2 className="section-title">A track record of building with focus and discipline.</h2>
           </div>
-          <div className="experience-list">
-            {experience.map((item) => (
-              <div key={item.role} className="experience-item">
-                <div className="experience-top">
-                  <div>
-                    <h3>{item.role}</h3>
-                    <p>{item.company}</p>
-                  </div>
-                  <p>{item.period}</p>
+
+          <div className="experience-timeline">
+            {experience.map((item, index) => (
+              <div
+                key={item.role}
+                className={`experience-item ${index % 2 === 0 ? "is-left" : "is-right"}`}
+              >
+                <div className="experience-card">
+                  <div className="experience-time">{item.period}</div>
+                  <h3>{item.role}</h3>
+                  <p className="experience-company">{item.company}</p>
+                  <p className="experience-details">{item.details}</p>
                 </div>
-                <p className="experience-details">{item.details}</p>
+                <div className="experience-marker" aria-hidden="true" />
               </div>
             ))}
           </div>
