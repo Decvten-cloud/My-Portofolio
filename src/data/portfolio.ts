@@ -90,6 +90,14 @@ export const featuredProjects = [
 
     live: "",
     image: "/logo/cart.jpeg",
+    gallery: [
+      "/projectimage/postoko/cashier.jpeg",
+      "/projectimage/postoko/dashboard.jpeg",
+      "/projectimage/postoko/products.jpeg",
+      "/projectimage/postoko/payment-method.jpeg",
+      "/projectimage/postoko/qris-payment.jpeg",
+
+    ],
     language: "Dart",
   },
 
@@ -109,6 +117,7 @@ export const featuredProjects = [
     repo: "https://github.com/Decvten-cloud/FreshCart",
     live: "",
     image: "/logo/flutter.png",
+    gallery: ["/logo/flutter.png"],
     language: "Dart",
   },
 
@@ -128,6 +137,14 @@ export const featuredProjects = [
     repo: "https://github.com/Decvten-cloud/HelpingHands",
     live: "",
     image: "/logo/HelpingHands.png",
+    gallery: [
+      "/projectimage/helpinghands/landing.png",
+      "/projectimage/helpinghands/donationpage.png",
+      "/projectimage/helpinghands/donationform.png",
+      "/projectimage/helpinghands/aboutus.png",
+      "/projectimage/helpinghands/login.png",
+      "/projectimage/helpinghands/regis.png",
+    ],
     language: "HTML/CSS/Python",
   },
 
@@ -147,6 +164,14 @@ export const featuredProjects = [
     repo: "https://github.com/Decvten-cloud/TB_Predictions",
     live: "",
     image: "/logo/TB.png",
+    gallery: [
+      "/projectimage/tb/dashboard.png",
+      "/projectimage/tb/predict.png",
+      "/projectimage/tb/profil.png",
+      "/projectimage/tb/settings.png",
+      "/projectimage/tb/login.png",
+      "/projectimage/tb/regis.png",
+    ],
     language: "Python/HTML",
   },
 ] as const;

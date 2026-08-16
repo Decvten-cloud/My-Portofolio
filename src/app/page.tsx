@@ -97,9 +97,8 @@ export default function Home() {
                   <span className="code-line"><span className="line-number">7</span> <span className="indent">name=</span><span className="string">"Faiq Octavian"</span></span>
                   <span className="code-line"><span className="line-number">8</span> <span className="indent">role=</span><span className="string">"Backend Developer"</span></span>
                   <span className="code-line"><span className="line-number">9</span> <span className="indent">passion=</span><span className="string">"solving complex problems"</span></span>
-                  <span className="code-line"><span className="line-number">10</span> <span className="indent">/&gt;</span></span>
-                  <span className="code-line"><span className="line-number">11</span> <span className="brace">)</span>;</span>
-                  <span className="code-line"><span className="line-number">12</span> <span className="brace">&#125;;</span></span>
+                  <span className="code-line"><span className="line-number">10</span> <span className="brace">)</span>;</span>
+                  <span className="code-line"><span className="line-number">11</span> <span className="brace">&#125;;</span></span>
                   <span className="code-line cursor-line"><span className="cursor">▌</span></span>
                 </code>
               </pre>
@@ -199,7 +198,7 @@ export default function Home() {
           <div className="section-head">
             <div>
               <p className="section-eyebrow">Featured projects</p>
-              <h2 className="section-title">Selected work that reflects how I solve problems.</h2>
+              <h2 className="section-title">My work that showcases my abilities to solve problems.</h2>
             </div>
           </div>
           <div className="project-grid">
@@ -217,7 +216,7 @@ export default function Home() {
                 )}
 
                 <h3>{project.title}</h3>
-                <p>{project.summary}</p>
+                <p className="project-summary">{project.summary}</p>
                 <div className="tag-row">
                   {project.stack.map((item) => (
                     <span key={item} className="tag">{item}</span>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { featuredProjects } from "@/data/portfolio";
+import ProjectGalleryCarousel from "@/components/ProjectGalleryCarousel";
 import { use } from "react";
 
 export function generateStaticParams() {
@@ -19,6 +20,8 @@ export default function ProjectPage({
     notFound();
   }
 
+  const galleryImages = project.gallery && project.gallery.length > 0 ? project.gallery : [project.image];
+
   return (
     <main className="min-h-screen bg-[#262627] text-slate-100">
       <div className="mx-auto flex max-w-5xl flex-col gap-10 px-6 py-16 lg:px-8 lg:py-24">
@@ -31,6 +34,13 @@ export default function ProjectPage({
           <h1 className="mt-3 text-4xl font-semibold text-white">{project.title}</h1>
           <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">{project.description}</p>
         </section>
+
+        <ProjectGalleryCarousel
+          title={project.title}
+          slug={project.slug}
+          images={galleryImages}
+          variant={project.slug === "pos-toko-app" ? "mobile" : "default"}
+        />
 
         <section className="grid gap-6 lg:grid-cols-2">
           <div className="rounded-3xl border border-white/10 bg-[#262627] p-8">

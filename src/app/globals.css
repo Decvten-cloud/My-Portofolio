@@ -1,11 +1,18 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "JetBrains Mono", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --default-font-family: "JetBrains Mono", "Segoe UI", sans-serif;
+}
+
 :root {
   --background: #1a1a1a;
   --foreground: #ffffff;
   --accent: #0a8fa3;
   --accent-2: #00ffff;
   --border-color: #0a8fa3;
+  --font-sans: "JetBrains Mono", "Segoe UI", sans-serif;
 }
 
 @keyframes typeIn {
@@ -25,7 +32,7 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--default-font-family);
 }
 
 * {
@@ -203,7 +210,7 @@ body {
 
 .section-eyebrow {
   margin: 0 0 0.4rem;
-  font-size: 11px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -211,7 +218,7 @@ body {
 }
 
 .section-title {
-  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
   line-height: 1.14;
   color: white;
   margin: 0;
@@ -236,11 +243,17 @@ body {
 .project-card h3 {
   margin-top: 1rem;
   margin-bottom: 0.8rem;
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   color: white;
 }
 
-.project-card p {
+.project-summary {
+  color: #cccccc;
+  font-size: 0.75rem;
+  line-height: 1.78;
+}
+
+.project-card .impact {
   color: #cccccc;
   font-size: 0.88rem;
   line-height: 1.78;
@@ -261,6 +274,145 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.project-gallery-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.project-gallery-main {
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  background: #1b1d1f;
+}
+
+.project-gallery-shell.is-mobile {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.project-gallery-device {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.project-gallery-device.is-mobile {
+  position: relative;
+  width: min(100%, 780px);
+  padding: 10px 12px 16px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(18,18,18,0.95), rgba(35,35,35,0.92));
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: inset 0 0 0 1px rgba(0,255,255,0.08), 0 24px 50px rgba(0,0,0,0.28);
+}
+
+.project-gallery-notch {
+  display: none;
+}
+
+.project-gallery-notch.is-mobile {
+  display: block;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 110px;
+  height: 18px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(10,10,10,0.8);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.project-gallery-main {
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  background: #1b1d1f;
+}
+
+.project-gallery-main.is-mobile {
+  width: 100%;
+  height: 360px;
+  padding-top: 16px;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: inset 0 0 0 1px rgba(0,255,255,0.08);
+}
+
+.project-gallery-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.project-gallery-image.is-mobile {
+  object-fit: contain;
+  background: rgba(21, 21, 21, 0.8);
+}
+
+.project-gallery-image:hover {
+  transform: scale(1.01);
+}
+
+.project-gallery-dot {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.project-gallery-dot.is-active {
+  width: 28px;
+  background: #00ffff;
+}
+
+.project-gallery-arrow {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(0, 255, 255, 0.6);
+  border-radius: 999px;
+  background: rgba(10, 143, 163, 0.08);
+  color: #00ffff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.project-gallery-arrow:hover {
+  background: rgba(10, 143, 163, 0.18);
+  transform: translateY(-1px);
+}
+
+.project-gallery-dot {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.project-gallery-dot.is-active {
+  width: 28px;
+  background: #00ffff;
 }
 
 .tag-row {
@@ -330,8 +482,8 @@ body {
 
 .experience-top h3 {
   margin: 0 0 0.2rem;
-  font-size: 1rem;
-  color: #ffffff;
+  font-size:  1.25rem;
+  color: #0ed5f0;
 }
 
 .experience-top p,
@@ -361,7 +513,7 @@ body {
 .about-title {
   margin: 0;
   font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.06em;
   color: white;
   text-transform: uppercase;
 }
