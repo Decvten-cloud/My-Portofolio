@@ -1,12 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { experience, featuredProjects, profile, skills } from "@/data/portfolio";
 
 export default function Home() {
   const skillsList = (Object.values(skills) as string[][]).flat() as string[];
   const [activeSkillFilter, setActiveSkillFilter] = useState<string>("All");
+
+  useEffect(() => {
+    const revealSections = document.querySelectorAll(".reveal-section");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+
+    revealSections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
 
   const skillsFilters = [
     { label: "All", key: "all" },
@@ -29,6 +49,18 @@ export default function Home() {
 
   const visibleSkills = categorySkillMap[activeSkillFilter === "All" ? "all" : activeSkillFilter] ?? allSkills;
 
+  const contactJsonMarkup = `
+<span class="contact-json-line"><span class="json-key">"status"</span>: <span class="json-string">"open_to_work"</span>,</span>
+<span class="contact-json-line"><span class="json-key">"email"</span>: <a href="mailto:faiqoctavian@gmail.com" class="json-link">"faiqoctavian@gmail.com"</a>,</span>
+<span class="contact-json-line"><span class="json-key">"socials"</span>: {</span>
+<span class="contact-json-line">  <span class="json-key">"github"</span>: <a href="https://github.com/Decvten-cloud" target="_blank" rel="noreferrer" class="json-link">"@Decvten_cloud"</a>,</span>
+<span class="contact-json-line">  <span class="json-key">"linkedin"</span>: <a href="https://www.linkedin.com/in/mochamad-faiq-octavian-49a4252b3" target="_blank" rel="noreferrer" class="json-link">"@mochamad-faiq-octavian-49a4252b3"</a>,</span>
+<span class="contact-json-line">  <span class="json-key">"instagram"</span>: <a href="https://instagram.com/faiqoctavian" target="_blank" rel="noreferrer" class="json-link">"@faiqoctavian"</a></span>
+<span class="contact-json-line">},</span>
+<span class="contact-json-line"><span class="json-key">"location"</span>: <a href="https://www.google.com/maps/search/?api=1&query=Yogyakarta+Indonesia" target="_blank" rel="noreferrer" class="json-link">"Yogyakarta, Indonesia"</a></span>
+<span class="contact-json-line">}</span>
+<span class="contact-json-line"><span class="json-comment">// Waiting for connection ...</span></span>`;
+
   return (
     <div className="portfolio-home">
       <main className="hero-screen">
@@ -48,9 +80,9 @@ export default function Home() {
             </p>
 
             <div className="cta-row">
-              <a href="#projects" className="btn btn-primary">
+              <a href="#contact" className="btn btn-primary">
                 <span className="btn-arrow">&gt;</span>
-                <span>Initialize OS</span>
+                <span>Contact Me</span>
                 <span className="btn-chip">&gt;</span>
               </a>
               <a href={profile.github} target="_blank" rel="noreferrer" className="btn btn-secondary">
@@ -60,7 +92,7 @@ export default function Home() {
               </a>
               <a href={profile.resume} target="_blank" rel="noreferrer" className="btn btn-secondary">
                 <span>View</span>
-                <span className="btn-label">Resume</span>
+                <span className="btn-label">CV</span>
               </a>
             </div>
 
@@ -105,7 +137,7 @@ export default function Home() {
             </div>
 
             <div className="terminal-actions">
-              <a href="#profile" className="btn btn-primary btn-small">Run Profile</a>
+              <a href="#about" className="btn btn-primary btn-small">Run Profile</a>
               <a href="#projects" className="btn btn-secondary btn-small">View Projects</a>
             </div>
           </aside>
@@ -139,7 +171,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div id="about" className="portfolio-sections about-section">
+          <div id="about" className="portfolio-sections about-section reveal-section">
             <div className="max-w-5xl">
               <h2 className="about-title">About Me</h2>
               <p className="about-copy">
@@ -194,7 +226,7 @@ export default function Home() {
         </section>
 
 
-        <section id="projects" className="portfolio-sections">
+        <section id="projects" className="portfolio-sections reveal-section">
           <div className="section-head">
             <div>
               <p className="section-eyebrow">Featured projects</p>
@@ -264,22 +296,89 @@ export default function Home() {
 
 
 
-        <section id="contact" className="portfolio-sections contact-section">
-          <p className="section-eyebrow">Contact</p>
-          <h2 className="section-title">Let’s build something useful together.</h2>
-          <p className="contact-copy">
-            Whether you need a polished product experience, a thoughtful frontend system, or a reliable engineering partner, I’d be glad to connect.
-          </p>
-          <div className="contact-links">
-            <a href={`mailto:${profile.email}`} className="mail-link">
-              📧{profile.email}
-            </a>
-            <a href={profile.github} target="_blank" rel="noreferrer" className="tiny-link">
-              GitHub
-            </a>
-            <a className="tiny-link">
-              📞085797617926
-            </a>
+        <section id="contact" className="portfolio-sections contact-showcase reveal-section">
+          <div className="contact-terminal-bar">
+            <span className="contact-terminal-icon">✉</span>
+            <span className="contact-terminal-title">Contact me</span>
+          </div>
+
+          <div className="contact-terminal-grid">
+            <div className="contact-code-panel">
+              <div className="window-controls">
+                <span className="dot-red" />
+                <span className="dot-yellow" />
+                <span className="dot-green" />
+              </div>
+
+              <pre
+                className="contact-json"
+                dangerouslySetInnerHTML={{ __html: contactJsonMarkup }}
+              />
+            </div>
+
+            <div className="contact-form-panel">
+              <div className="contact-form-header">TS sendMessage.ts</div>
+
+              <div className="contact-form-shell">
+                <div className="contact-form-row contact-form-inline">
+                  <span className="contact-mail-icon">✉</span>
+                  <span className="contact-mail-text">mail.compose</span>
+                  <span className="contact-channel">secure channel</span>
+                </div>
+
+                <div className="contact-form-row contact-meta-row">
+                  <span>to: <span className="contact-accent">faiqoctavian@gmail.com</span></span>
+                  <span>response: within 24h</span>
+                </div>
+
+                <div className="contact-form-fields">
+                  <div className="contact-form-grid">
+                    <label className="form-field">
+                      <span>NAME</span>
+                      <input type="text" placeholder="Faiq Octavian" />
+                    </label>
+                    <label className="form-field">
+                      <span>EMAIL</span>
+                      <input type="email" placeholder="faiqoctavian@gmail.com" />
+                    </label>
+                  </div>
+
+                  <label className="form-field">
+                    <span>SUBJECT</span>
+                    <input type="text" placeholder="Project inquiry / Collaboration" />
+                  </label>
+
+                  <label className="form-field textarea-field">
+                    <span>MESSAGE</span>
+                    <textarea placeholder="Tell me about your project, timeline, and goals..." />
+                  </label>
+                </div>
+
+                <div className="contact-form-row contact-legal-row">
+                  // Protected by spam filters and rate limits
+                </div>
+
+                <button type="button" className="send-message-btn">
+                  <span className="send-arrow">▶</span>
+                  <span>SEND MESSAGE</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="contact-footer-signature">
+            <span className="signature-tag">&lt;/&gt;</span>
+            <span>Faiq Octavian</span>
+            <span className="signature-divider">|</span>
+            <span className="signature-role">Software Engineer</span>
+          </div>
+
+          <div className="contact-footer-meta">
+            Built with &lt;3 using Next.js, TypeScript & Tailwind
+          </div>
+
+          <div className="contact-copyright">
+            © 2026 Faiq Octavian. All rights reserved.
           </div>
         </section>
       </main>
