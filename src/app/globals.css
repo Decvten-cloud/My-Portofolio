@@ -615,6 +615,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .about-title {
@@ -632,10 +635,13 @@ body {
 }
 
 .about-grid {
-  margin-top: 2rem;
+  margin-top: 0.5rem;
   display: grid;
-  grid-template-columns: minmax(300px, 0.45fr) minmax(300px, 0.55fr);
-  gap: 2rem;
+  grid-template-columns: minmax(0, 0.48fr) minmax(0, 0.52fr);
+  gap: 1.5rem;
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
 }
 
 .mini-title {
@@ -670,20 +676,24 @@ body {
 
 .skill-list {
   margin-top: 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
+  gap: 0.7rem;
+  width: 100%;
+  max-width: 100%;
 }
 
 .skill-logo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
+  width: 100%;
+  max-width: 46px;
   height: 40px;
   border-radius: 12px;
   background: rgba(26,26,26,0.9);
   border: 1px solid #0a8fa3;
+  justify-self: center;
 }
 
 .contact-showcase {
@@ -1414,6 +1424,10 @@ body {
   .stack-row {
     justify-content: center;
   }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1435,5 +1449,29 @@ body {
 
   .code-window pre {
     font-size: 11px;
+  }
+
+  .about-section {
+    padding: 1rem;
+  }
+
+  .about-copy {
+    line-height: 1.8;
+    font-size: 0.9rem;
+  }
+
+  .language-row {
+    padding: 0.75rem 0.8rem;
+  }
+
+  .skill-list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .skill-logo {
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
   }
 }
