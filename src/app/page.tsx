@@ -72,11 +72,11 @@ export default function Home() {
               <span className="hero-gradient"> Faiq Octavian</span>
             </h1>
             <p className="hero-subtitle">
-              <span className="hero-kicker">Engineering Beyond Boundaries.</span>
+              <span className="hero-kicker">I Build Software That Solves Real Problems.</span>
               <br />
-              Specializing in distributed systems, real-time architecture,
+              Backend Developer focused on APIs and business applications,
               <br />
-              and high-performance applications.
+              with experience building business applications and mobile clients.
             </p>
 
             <div className="cta-row">
@@ -98,11 +98,12 @@ export default function Home() {
 
             <div className="stack-row">
               <span>LOADED_MODULES:</span>
-              <span>FLUTTER</span>
-              <span>NEXT.JS</span>
-              <span>NODE.JS</span>
+              <span>PHP</span>
               <span>LARAVEL</span>
-              <span>JAVA</span>
+              <span>REST API</span>
+              <span>MySQL</span>
+              <span>FLUTTER</span>
+              <span>DART</span>
               <span>PYTHON</span>
             </div>
           </section>

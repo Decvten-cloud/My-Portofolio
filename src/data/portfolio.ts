@@ -11,7 +11,7 @@ export const profile = {
   ],
   email: "faiqoctavian@gmail.com",
   github: "https://github.com/Decvten-cloud",
-  resume: "https://drive.google.com/file/d/1l3QtMeyuvtR9mxEShTAwCGPxI6Hwi9hk/view?usp=sharing",
+  resume: "https://docs.google.com/document/d/1t2fB5LMvH3n-ZkF_yrBeGCk9EPOVVw5GCjfXoL9MsLo/edit?usp=sharing",
   image: "/profile.png",
 };
 
@@ -68,7 +68,7 @@ export const featuredProjects = [
       "Many small stores still rely on handwritten notes or spreadsheets, making inventory tracking and daily sales management inefficient.",
 
     solution:
-      "Developed an offline-first Flutter application using SQLite that centralizes product management, sales recording, debt tracking, and reporting in a single mobile application.",
+      "Built an offline-first POS application with Flutter and SQLite, allowing store owners to manage products, record sales, track customer debt, and generate reports without relying on an internet connection.",
 
     stack: [
       "Flutter",
@@ -77,7 +77,8 @@ export const featuredProjects = [
     ],
 
     challenge:
-      "Designing the application architecture while keeping inventory data consistent across multiple screens and transactions.",
+
+      "Sales and stock updates were handled through coordinated database operations so that a completed transaction could not leave inventory in an inconsistent state.",
 
     lesson:
       "Learned how to organize larger Flutter projects, separate business logic from UI, and design efficient local databases.",
