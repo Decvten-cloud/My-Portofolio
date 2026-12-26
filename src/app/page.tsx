@@ -4,22 +4,21 @@ import type { CSSProperties } from "react";
 import ContactForm from "@/components/ContactForm";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
 import HeroScene from "@/components/HeroScene";
+import PhoneFold from "@/components/PhoneFold";
+import PixelGlyph from "@/components/PixelGlyph";
 import PixelName from "@/components/PixelName";
+import PlayerCard from "@/components/PlayerCard";
 import ProjectCover from "@/components/ProjectCover";
+import ProjectDeck from "@/components/ProjectDeck";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import RoleTyper from "@/components/RoleTyper";
 import SiteNav from "@/components/SiteNav";
+import SkillIcon from "@/components/SkillIcon";
 import SkillsExplorer from "@/components/SkillsExplorer";
-import { featuredProjects, heroRoles, profile } from "@/data/portfolio";
+import { featuredProjects, heroRoles, languages, profile } from "@/data/portfolio";
 
 /** Position in a staggered animation; read by the CSS as --i. */
 const order = (index: number) => ({ "--i": index }) as CSSProperties;
-
-const languages = [
-  { name: "Indonesia", level: "Native" },
-  { name: "English", level: "Fluent" },
-  { name: "Sundanese", level: "Native" },
-];
 
 const socials = [
   { key: "github", label: "@Decvten_cloud", href: profile.github },
@@ -49,7 +48,7 @@ export default function Home() {
       <RevealOnScroll />
 
       <main>
-        <div className="hero">
+        <div id="home" className="hero">
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-pixels" aria-hidden="true">
             {Array.from({ length: 8 }, (_, index) => (
@@ -77,6 +76,7 @@ export default function Home() {
         </div>
 
         <section id="about" className="container section about-layout">
+          <PlayerCard />
           <div className="panel profile-card" data-reveal>
             <Image
               src={profile.image}
@@ -109,16 +109,18 @@ export default function Home() {
           <div data-reveal style={order(1)}>
             <h2 className="section-title">About me</h2>
             <p className="about-lead">I build software that solves real problems.</p>
-            <p className="about-copy">
-              I&apos;m a motivated and detail-oriented individual currently expanding my expertise in backend
-              development. I have hands-on experience with Python, Laravel, Flutter, and RESTful APIs, and have
-              developed a Point of Sale (POS) system with order tracking. Passionate about software development and
-              continuous learning, I enjoy solving problems and improving my technical skills. I am eager to contribute
-              creativity, strong problem-solving abilities, and a collaborative mindset while growing as a software
-              engineer and delivering meaningful, high-quality solutions.
-            </p>
+            <PhoneFold className="about-fold" more="Read more" less="Show less">
+              <p className="about-copy">
+                I&apos;m a motivated and detail-oriented individual currently expanding my expertise in backend
+                development. I have hands-on experience with Python, Laravel, Flutter, and RESTful APIs, and have
+                developed a Point of Sale (POS) system with order tracking. Passionate about software development and
+                continuous learning, I enjoy solving problems and improving my technical skills. I am eager to contribute
+                creativity, strong problem-solving abilities, and a collaborative mindset while growing as a software
+                engineer and delivering meaningful, high-quality solutions.
+              </p>
+            </PhoneFold>
 
-            <h3 className="mini-title">Languages</h3>
+            <h3 className="mini-title languages-title">Languages</h3>
             <ul className="language-list">
               {languages.map((language) => (
                 <li key={language.name}>
@@ -143,7 +145,7 @@ export default function Home() {
             <p className="section-lead">My work that showcases my abilities to solve problems.</p>
           </div>
 
-          <div className="project-grid">
+          <ProjectDeck titles={featuredProjects.map((project) => project.title)}>
             {featuredProjects.map((project, index) => (
               <div
                 key={project.slug}
@@ -152,7 +154,7 @@ export default function Home() {
                 style={order(index % 3)}
               >
                 <article className="panel project-card">
-                  <ProjectCover project={project} sizes="(max-width: 720px) 340px, 700px" />
+                  <ProjectCover project={project} sizes="(max-width: 720px) 85vw, 700px" />
                   <div className="project-body">
                     <h3>
                       {/* The link covers the whole card */}
@@ -184,7 +186,7 @@ export default function Home() {
                 </article>
               </div>
             ))}
-          </div>
+          </ProjectDeck>
         </section>
 
         <section id="experience" className="container section">
@@ -202,7 +204,27 @@ export default function Home() {
           </div>
 
           <div className="contact-grid">
-            <div className="panel window" data-reveal>
+            {/* Phones get big buttons in place of the code window. */}
+            <div className="contact-buttons" data-reveal>
+              <a href={`mailto:${profile.email}`} className="contact-button is-main">
+                <PixelGlyph name="contact" />
+                Email me
+              </a>
+              <a href={profile.github} target="_blank" rel="noreferrer" className="contact-button">
+                <SkillIcon skill="GitHub" />
+                GitHub
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="contact-button">
+                <PixelGlyph name="linkedin" />
+                LinkedIn
+              </a>
+              <a href={profile.instagram} target="_blank" rel="noreferrer" className="contact-button">
+                <PixelGlyph name="instagram" />
+                Instagram
+              </a>
+            </div>
+
+            <div className="panel window contact-window" data-reveal>
               <WindowBar title="contact.json" />
               <pre className="code contact-json">
                 {"{\n  "}
@@ -235,9 +257,13 @@ export default function Home() {
               </pre>
             </div>
 
-            <div className="panel window" data-reveal style={order(1)}>
-              <WindowBar title="sendMessage.ts" />
-              <ContactForm />
+            <div data-reveal style={order(1)}>
+              <PhoneFold className="form-fold" more="Write a message here" less="Close the form">
+                <div className="panel window">
+                  <WindowBar title="sendMessage.ts" />
+                  <ContactForm />
+                </div>
+              </PhoneFold>
             </div>
           </div>
         </section>

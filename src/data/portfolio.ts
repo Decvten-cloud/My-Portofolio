@@ -21,6 +21,13 @@ export const profile = {
 // Typed one after another on the homepage
 export const heroRoles = ["Backend Developer", "Mobile Developer", "Game Developer"];
 
+/** Blocks are out of 5, for the character card on phones. */
+export const languages = [
+  { name: "Indonesia", level: "Native", blocks: 5 },
+  { name: "English", level: "Fluent", blocks: 4 },
+  { name: "Sundanese", level: "Native", blocks: 5 },
+];
+
 export const skills = {
   backend: [
     "PHP",

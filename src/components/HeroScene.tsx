@@ -16,6 +16,7 @@ const sceneSkills = [
 export default function HeroScene() {
   const motionAllowed = useMotionAllowed();
   const [isPaused, setIsPaused] = useState(false);
+  const [score, setScore] = useState(0);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const runnerRef = useRef<ReturnType<typeof createRunner> | null>(null);
   const isPlaying = motionAllowed && !isPaused;
@@ -26,16 +27,28 @@ export default function HeroScene() {
     const scene = canvas?.parentElement;
     if (!canvas || !context || !scene) return;
 
-    const runner = createRunner(context, sceneSkills);
+    // Coins, a score and a little buzz on phones, where the scene is taller too
+    const isPhone = window.matchMedia("(max-width: 720px)").matches;
+    const runner = createRunner(context, sceneSkills, {
+      onScore:
+        isPhone && motionAllowed
+          ? (total, isVisitor) => {
+              setScore(total);
+              if (isVisitor) navigator.vibrate?.(12);
+            }
+          : undefined,
+    });
     runnerRef.current = runner;
 
     const fit = () => {
-      const scale = scene.clientHeight / SCENE_HEIGHT;
+      const scale = Number(getComputedStyle(scene).getPropertyValue("--scene-scale"));
       const width = Math.ceil(scene.clientWidth / scale);
+      const rows = Math.max(Math.ceil(scene.clientHeight / scale), SCENE_HEIGHT);
       canvas.width = width;
-      canvas.height = SCENE_HEIGHT;
+      canvas.height = rows;
       canvas.style.width = `${width * scale}px`;
-      runner.resize(width);
+      canvas.style.height = `${rows * scale}px`;
+      runner.resize(width, rows);
       if (motionAllowed) runner.draw();
       else runner.drawStill();
     };
@@ -87,6 +100,9 @@ export default function HeroScene() {
               if (event.detail === 0) runnerRef.current?.jump();
             }}
           />
+          <p className="scene-score" aria-hidden="true">
+            <i key={score} /> x {score}
+          </p>
           <div className="container scene-controls">
             <span className="scene-hint" aria-hidden="true" />
             <button type="button" className="scene-pause" onClick={() => setIsPaused((paused) => !paused)}>

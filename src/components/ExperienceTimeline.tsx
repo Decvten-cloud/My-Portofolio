@@ -4,8 +4,9 @@ import { useCallback, useRef } from "react";
 import { experience } from "@/data/portfolio";
 import { useScrollFrame } from "@/hooks/useScrollFrame";
 
-/** The ball rides at this fraction of the screen height. */
+/** The ball rides at this fraction of the screen height: lower on phones, where a card fills more of it. */
 const BALL_SCREEN_POSITION = 0.6;
+const PHONE_BALL_POSITION = 0.76;
 /** Pixels of travel per quarter turn of the ball. */
 const ROLL_STEP = 22;
 
@@ -22,7 +23,8 @@ export default function ExperienceTimeline() {
     if (!timeline) return;
 
     const { top, height } = timeline.getBoundingClientRect();
-    const ballY = Math.min(Math.max(window.innerHeight * BALL_SCREEN_POSITION - top, 0), height);
+    const screenPosition = window.innerWidth <= 720 ? PHONE_BALL_POSITION : BALL_SCREEN_POSITION;
+    const ballY = Math.min(Math.max(window.innerHeight * screenPosition - top, 0), height);
 
     // Most scrolling happens elsewhere on the page, where the ball is parked at one end.
     const position = `${ballY}/${height}`;
