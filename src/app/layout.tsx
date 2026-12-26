@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#0d1113",
+  viewportFit: "cover", // lets the phone menu colour the strip under it
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

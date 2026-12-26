@@ -35,6 +35,7 @@ body {
   color: var(--text);
   font-family: var(--font-mono);
   line-height: 1.7;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
 
 h1,
@@ -89,6 +90,19 @@ h3 {
 /* Cards slide in from the sides without widening the page. */
 main {
   overflow-x: clip;
+}
+
+/* Pieces that only exist on phones; the last section of this file turns them on. */
+.is-phone-only,
+.nav-link svg,
+.player,
+.btn.fold-button,
+.skill-detail,
+.skill-pick,
+.skill-empty,
+.deck-dots,
+.contact-buttons {
+  display: none;
 }
 
 /* ---------- Buttons ----------
@@ -259,15 +273,6 @@ main {
   }
 }
 
-.nav-toggle {
-  display: none;
-  padding: 0.5rem 0.2rem;
-  color: var(--green);
-  font-family: var(--font-pixel);
-  font-size: 1.15rem;
-  cursor: pointer;
-}
-
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
@@ -402,9 +407,8 @@ main {
 
 .hero-scene canvas {
   position: absolute;
-  inset: 0 auto auto 0;
+  inset: auto auto 0 0;
   max-width: none;
-  height: 100%;
   image-rendering: pixelated;
 }
 
@@ -417,6 +421,28 @@ main {
 
 .scene-jump:focus-visible {
   outline-offset: -6px;
+}
+
+/* On the right, because popped skill names scroll away to the left */
+.scene-score {
+  position: absolute;
+  inset: 0.4rem 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  font-family: var(--font-pixel);
+  font-size: 1.4rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.scene-score i {
+  width: 12px;
+  height: 18px;
+  background: #f5cf1d;
+  box-shadow: inset -3px 0 0 #b8860b;
+  animation: score-pop 180ms steps(3);
 }
 
 /* Sits on the soil under the runner */
@@ -433,7 +459,7 @@ main {
 }
 
 .scene-hint::before {
-  content: "Press Space or click to jump";
+  content: "Press Space or click to jump and catch coins";
 }
 
 .scene-pause {
@@ -451,7 +477,7 @@ main {
 
 @media (hover: none) {
   .scene-hint::before {
-    content: "Tap to jump";
+    content: "Tap to jump and catch coins";
   }
 }
 
@@ -1809,35 +1835,6 @@ main {
 }
 
 @media (max-width: 720px) {
-  .nav-toggle {
-    display: block;
-  }
-
-  .nav-links {
-    position: absolute;
-    inset: 100% 0 auto;
-    display: none;
-    flex-direction: column;
-    padding: 0.5rem 1.25rem 1rem;
-    background: var(--bg);
-    border-block: 2px solid var(--line);
-  }
-
-  .nav-links.is-open {
-    display: flex;
-  }
-
-  .nav-link {
-    padding: 0.8rem 0;
-    font-size: 1rem;
-  }
-
-  .nav-link::after {
-    right: auto;
-    left: 0;
-    width: 2.5rem;
-  }
-
   .code {
     padding-inline: 1rem;
     font-size: 0.82rem;
@@ -1849,15 +1846,6 @@ main {
 
   .section {
     padding-top: 4rem;
-  }
-
-  .profile-card {
-    padding: 1.1rem;
-  }
-
-  .profile-image {
-    aspect-ratio: 16 / 11;
-    object-fit: cover;
   }
 
   /* One swipeable row instead of a stack; the bleed shows there is more to the side. */
@@ -1873,71 +1861,6 @@ main {
     flex: none;
   }
 
-  /* Small rows: picture on the left, name and tools on the right. */
-  .project-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    margin-top: 1.4rem;
-  }
-
-  .project-grid > .is-wide {
-    grid-column: auto;
-  }
-
-  .project-card {
-    flex-direction: row;
-  }
-
-  .project-card .project-cover,
-  .is-wide .project-card .project-cover {
-    flex: 0 0 34%;
-    height: auto;
-    border-right: 2px solid var(--line);
-    border-bottom: 0;
-  }
-
-  .project-cover img {
-    transform: none;
-  }
-
-  /* Out of the layout, so the text decides how tall the row is */
-  .project-card .is-phones img {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    width: calc(100% - 28px);
-    translate: none;
-  }
-
-  .project-card .is-phones img:nth-child(n + 2) {
-    display: none;
-  }
-
-  .project-body {
-    gap: 0.45rem;
-    padding: 0.7rem 0.8rem;
-  }
-
-  .project-body h3 {
-    font-size: 1.25rem;
-  }
-
-  .project-summary {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    font-size: 0.8rem;
-    overflow: hidden;
-  }
-
-  .project-more {
-    display: none;
-  }
-
-  .project-footer {
-    justify-content: flex-start;
-  }
-
   .pixel-name {
     max-width: 420px;
   }
@@ -1948,29 +1871,6 @@ main {
 
   .pixel-name .is-stacked {
     display: block;
-  }
-
-  .skill-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.6rem;
-  }
-
-  .skill-tile {
-    gap: 0.6rem;
-    padding: 0.4rem;
-    font-size: 0.85rem;
-    line-height: 1.3;
-  }
-
-  .skill-chip {
-    width: 36px;
-    height: 36px;
-    font-size: 1rem;
-  }
-
-  .skill-chip svg {
-    width: 32.5px;
-    height: 32.5px;
   }
 
   .case-study {
@@ -2091,5 +1991,601 @@ main {
 
   .hero .btn {
     padding-block: 0.45rem 0.65rem;
+  }
+}
+
+/* ---------- Phones: a handheld console ---------- */
+@keyframes dock-hop {
+  40% { transform: translateY(-7px); }
+}
+@keyframes cover-pan {
+  to { object-position: var(--focus, 50%) 100%; transform-origin: 50% 100%; }
+}
+@keyframes item-pop {
+  0% { transform: scale(0.5); }
+  60% { transform: scale(1.2); }
+}
+@keyframes score-pop {
+  50% { transform: translateY(-3px); }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --nav-height: 52px;
+    --dock-height: calc(62px + env(safe-area-inset-bottom));
+  }
+
+  html {
+    scroll-padding-block: calc(var(--nav-height) + 14px) calc(var(--dock-height) + 14px);
+  }
+
+  body {
+    padding-bottom: var(--dock-height);
+  }
+
+  .nav-link.is-desktop-only,
+  .about-layout > .profile-card,
+  .languages-title,
+  .language-list,
+  .contact-window {
+    display: none;
+  }
+
+  .section {
+    padding-top: 3.2rem;
+  }
+
+  .site-footer {
+    margin-top: 3.5rem;
+    padding-block: 1.6rem;
+  }
+
+  /* Menu bar, in reach of a thumb */
+  .nav-links {
+    position: fixed;
+    inset: auto 0 0;
+    gap: 0;
+    height: var(--dock-height);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--panel);
+    border-top: 2px solid var(--line);
+  }
+
+  .nav-link {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 0;
+    font-family: var(--font-pixel);
+    font-size: clamp(0.66rem, 3.3vw, 0.82rem);
+    line-height: 1;
+  }
+
+  .nav-link svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+  }
+
+  .nav-link::after {
+    inset: -2px 18% auto;
+  }
+
+  .nav-link.is-active:not(.is-docked) {
+    color: var(--muted);
+  }
+
+  .nav-link.is-active:not(.is-docked)::after {
+    transform: scaleX(0);
+  }
+
+  .nav-link.is-docked {
+    color: var(--green);
+  }
+
+  .nav-link.is-docked::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link.is-docked svg {
+    animation: dock-hop 300ms steps(5);
+  }
+
+  .nav-link:active {
+    background: var(--panel-raised);
+  }
+
+  /* Endless background motion makes a slow phone redraw every frame. The game needs that time. */
+  .hero-grid::before,
+  .hero-pixels i {
+    animation: none;
+  }
+
+  .hero-pixels i {
+    opacity: 0.35;
+  }
+
+  /* The game takes whatever height the name and buttons leave over. */
+  .hero {
+    min-height: calc(100svh - var(--nav-height) - var(--dock-height) - 2px); /* 2px: line under the header */
+  }
+
+  .hero-copy {
+    flex: none;
+    gap: 1.1rem;
+    padding-block: clamp(0.7rem, 3.6svh, 1.8rem) 0.8rem;
+  }
+
+  .pixel-name {
+    margin-top: 0.9rem;
+  }
+
+  .hero-scene {
+    flex: 1;
+    height: auto;
+    min-height: calc(84px * var(--scene-scale));
+  }
+
+  .scene-score {
+    justify-content: flex-start;
+    font-size: 1.2rem;
+  }
+
+  /* Character card */
+  .about-layout {
+    gap: 2rem;
+  }
+
+  .player {
+    display: block;
+    perspective: 700px;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .player-card {
+    position: relative;
+    border-color: var(--cyan);
+    transform: rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg));
+    transition: transform 420ms cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+
+  .player-card[data-held] {
+    transition-duration: 80ms;
+  }
+
+  /* A strip of light that slides across while the card is held */
+  .player-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 38%, rgb(53 208 224 / 0.28) 46%, rgb(61 220 132 / 0.22) 54%, transparent 62%);
+    background-position: var(--shine, 50%) 0;
+    background-size: 250% 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms;
+  }
+
+  .player-card[data-held]::after {
+    opacity: 1;
+  }
+
+  .player-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.35rem 0.9rem 0.45rem;
+    background: var(--cyan);
+    color: #04232a;
+    font-family: var(--font-pixel);
+    font-size: 1.05rem;
+  }
+
+  .player-status::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 0.45rem;
+    background: #04232a;
+  }
+
+  .player-main {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 0.9rem 0.7rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .player-main img {
+    flex: none;
+    width: 118px;
+    height: 118px;
+    border: 2px solid var(--line);
+  }
+
+  .player-name {
+    margin-bottom: 0.3rem;
+    font-family: var(--font-pixel);
+    font-size: 1.55rem;
+    line-height: 1.1;
+  }
+
+  .player-place {
+    margin-top: 0.3rem;
+    color: var(--muted);
+  }
+
+  .player-stats {
+    padding: 0 0.9rem 0.7rem;
+    font-size: 0.85rem;
+  }
+
+  .player-stats div {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.3rem;
+    border-top: 2px solid var(--line);
+  }
+
+  .player-stats dd {
+    display: grid;
+    grid-template-columns: auto 3.6rem;
+    align-items: center;
+    color: var(--cyan);
+    text-align: right;
+  }
+
+  .player-blocks {
+    display: flex;
+    gap: 3px;
+  }
+
+  .player-blocks i {
+    width: 12px;
+    height: 12px;
+    background: var(--line);
+  }
+
+  .player-blocks i.is-full {
+    background: var(--green);
+  }
+
+  /* Folded parts. Only folded once scripts run, so nothing is out of reach without them. */
+  .about-copy {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  :root[data-motion] {
+    .fold-button {
+      display: inline-flex;
+      min-height: 44px;
+    }
+
+    .about-fold:not(.is-open) .about-copy {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      overflow: hidden;
+    }
+
+    .form-fold:not(.is-open) .fold-content {
+      display: none;
+    }
+  }
+
+  .fold-button {
+    margin-top: 0.8rem;
+  }
+
+  .form-fold {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .form-fold .fold-button {
+    margin-block: 0 1.1rem;
+  }
+
+  .form-fold:not(.is-open) .fold-button {
+    margin-bottom: var(--px);
+  }
+
+  /* Skills as a bag of items */
+  .skill-filters {
+    margin-top: 1rem;
+  }
+
+  .skill-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 5.9rem;
+    margin-top: 0.9rem;
+    padding: 0.6rem 0.8rem;
+    background: var(--panel);
+    border: 2px solid var(--cyan);
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .skill-detail .skill-chip {
+    width: 60px;
+    height: 60px;
+    animation: item-pop 260ms steps(5);
+  }
+
+  .skill-detail .skill-chip svg {
+    width: 52px;
+    height: 52px;
+  }
+
+  .skill-detail p {
+    min-width: 0;
+  }
+
+  .skill-detail p > * {
+    display: block;
+  }
+
+  .skill-detail strong {
+    font-family: var(--font-pixel);
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .skill-kinds {
+    color: var(--cyan);
+  }
+
+  .skill-kinds::first-letter {
+    text-transform: uppercase;
+  }
+
+  .skill-well {
+    margin-top: 0.6rem;
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .skill-tile,
+  .skill-empty {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 0;
+    background: var(--panel);
+    border: 2px solid var(--line);
+  }
+
+  .skill-empty {
+    background: transparent;
+    border-style: dashed;
+  }
+
+  .skill-tile.is-picked {
+    background: var(--cyan);
+    outline: 2px solid var(--cyan);
+  }
+
+  .skill-tile:active .skill-chip {
+    transform: scale(0.86);
+  }
+
+  .skill-name {
+    display: none; /* the button carries the name */
+  }
+
+  .skill-pick {
+    position: absolute;
+    inset: 0;
+    display: block;
+    cursor: pointer;
+  }
+
+  .skill-pick:focus-visible {
+    outline-offset: 1px;
+  }
+
+  /* Project cartridges, one swipe each */
+  .project-grid {
+    position: relative;
+    display: flex;
+    gap: 0.9rem;
+    margin: 0.6rem -1.25rem 0;
+    padding: 0.6rem 1.25rem 0.9rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .project-grid::-webkit-scrollbar,
+  .skill-filters::-webkit-scrollbar,
+  .viewer-menu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-grid > * {
+    flex: 0 0 min(88%, 340px);
+    min-width: 0;
+    scroll-snap-align: center;
+  }
+
+  /* Swiping brings the cards in, so they do not wait for the page scroll as well. */
+  :root[data-motion] .project-grid > [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .project-card,
+  .is-wide .project-card {
+    flex-direction: column;
+    transition: transform 260ms steps(6), opacity 260ms;
+  }
+
+  .project-grid[data-live] > :not([data-active]) .project-card {
+    opacity: 0.5;
+    transform: scale(0.94);
+  }
+
+  .project-grid[data-live] > [data-active] .project-card {
+    border-color: var(--cyan);
+  }
+
+  /* Grip ridges at the top of the cartridge */
+  .project-card::before {
+    content: "";
+    height: 16px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px) center / 72px 8px no-repeat var(--panel-raised);
+    border-bottom: 2px solid var(--line);
+  }
+
+  .project-card .project-cover,
+  .is-wide .project-card .project-cover {
+    flex: none;
+    height: clamp(170px, 26svh, 230px);
+    border-right: 0;
+    border-bottom: 2px solid var(--line);
+  }
+
+  .project-grid[data-live] > [data-active] .project-cover:not(.is-phones) img {
+    animation: cover-pan 4s 700ms ease-in-out 2 alternate;
+  }
+
+  .project-card .is-phones img {
+    width: 29%;
+  }
+
+  .project-body {
+    gap: 0.7rem;
+    padding: 0.9rem 1rem 1rem;
+    font-size: 0.88rem;
+  }
+
+  .project-body h3 {
+    font-size: 1.6rem;
+  }
+
+  .project-footer {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+
+  .project-more {
+    padding: 0.5rem 0.65rem 0.65rem;
+    background: var(--green);
+    box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.3);
+    color: #06200f;
+    font-family: var(--font-pixel);
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+
+  .deck-dots {
+    display: flex;
+    justify-content: center;
+  }
+
+  .deck-dot {
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    height: 44px;
+    cursor: pointer;
+  }
+
+  .deck-dot::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: var(--line);
+    transition: width 200ms steps(4);
+  }
+
+  .deck-dot.is-active::before {
+    width: 28px;
+    background: var(--green);
+  }
+
+  .timeline {
+    gap: 2.4rem;
+    margin-top: 1.8rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .timeline-card {
+    padding: 1.1rem;
+    font-size: 0.88rem;
+  }
+
+  /* Contact buttons */
+  .contact-grid {
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+  }
+
+  .contact-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  .contact-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 0;
+    min-height: 92px;
+    background: var(--panel);
+    border: 2px solid var(--line);
+    box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.3);
+    font-family: var(--font-pixel);
+    font-size: clamp(0.85rem, 4.3vw, 1.05rem);
+    line-height: 1;
+  }
+
+  .contact-button svg {
+    width: 39px;
+    height: 39px;
+    color: var(--cyan);
+  }
+
+  .contact-button.is-main {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 0.9rem;
+    min-height: 74px;
+    background: var(--green);
+    border-color: #1f7d4a;
+    color: #06200f;
+    font-size: 1.5rem;
+  }
+
+  .contact-button.is-main svg {
+    color: inherit;
+  }
+
+  .contact-button:active {
+    box-shadow: none;
+    transform: translateY(3px);
   }
 }

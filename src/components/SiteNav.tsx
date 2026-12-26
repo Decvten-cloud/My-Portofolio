@@ -3,14 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import PixelGlyph from "@/components/PixelGlyph";
 import { useScrollFrame } from "@/hooks/useScrollFrame";
+import type { GlyphName } from "@/lib/glyphs";
 
-const sections = [
+// Phones show the links with a glyph, as a bar at the bottom. Home takes the
+// place of About there, because About directly follows the top of the page.
+const sections: { id: string; label: string; glyph?: GlyphName }[] = [
+  { id: "home", label: "Home", glyph: "home" },
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "experience", label: "Experience" },
-  { id: "contact", label: "Contact" },
+  { id: "skills", label: "Skills", glyph: "skills" },
+  { id: "projects", label: "Projects", glyph: "projects" },
+  { id: "experience", label: "Experience", glyph: "experience" },
+  { id: "contact", label: "Contact", glyph: "contact" },
 ];
 
 /** Width of one progress block and its gap, matching .scroll-progress. */
@@ -22,8 +27,6 @@ export default function SiteNav() {
   const isHome = usePathname() === "/";
   const NavLink = isHome ? "a" : Link;
   const [activeId, setActiveId] = useState("");
-  const [isOpen, setIsOpen] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const shownBlocks = useRef(-1);
 
@@ -63,52 +66,34 @@ export default function SiteNav() {
     return () => observer.disconnect();
   }, []);
 
-  // Tapping elsewhere or pressing Escape closes the phone menu.
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const closeOutside = (event: PointerEvent) => {
-      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setIsOpen(false);
-    };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
-    };
-    document.addEventListener("pointerdown", closeOutside);
-    document.addEventListener("keydown", closeOnEscape);
-
-    return () => {
-      document.removeEventListener("pointerdown", closeOutside);
-      document.removeEventListener("keydown", closeOnEscape);
-    };
-  }, [isOpen]);
+  /** The lit button in the phone bar: project pages belong to Projects, and About to Home. */
+  const dockId = isHome ? (activeId === "about" ? "home" : activeId) : "projects";
 
   return (
-    <header ref={headerRef} className="site-nav">
+    <header className="site-nav">
       <div className="site-nav-inner">
-        <Link href="/" className="site-logo" onClick={() => setIsOpen(false)}>
+        <Link href="/" className="site-logo">
           <span className="site-logo-mark" aria-hidden="true" />
           Faiq Octavian
         </Link>
 
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={isOpen}
-          aria-controls="site-nav-links"
-          onClick={() => setIsOpen((open) => !open)}
-        >
-          {isOpen ? "Close" : "Menu"}
-        </button>
-
-        <nav id="site-nav-links" aria-label="Main" className={`nav-links ${isOpen ? "is-open" : ""}`}>
-          {sections.map(({ id, label }) => (
+        <nav aria-label="Main" className="nav-links">
+          {sections.map(({ id, label, glyph }) => (
             <NavLink
               key={id}
               href={isHome ? `#${id}` : `/#${id}`}
-              className={`nav-link ${activeId === id ? "is-active" : ""}`}
+              className={[
+                "nav-link",
+                id === "home" ? "is-phone-only" : "",
+                glyph ? "" : "is-desktop-only",
+                activeId === id ? "is-active" : "",
+                dockId === id ? "is-docked" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
               aria-current={activeId === id ? "location" : undefined}
-              onClick={() => setIsOpen(false)}
             >
+              {glyph ? <PixelGlyph name={glyph} /> : null}
               {label}
             </NavLink>
           ))}
