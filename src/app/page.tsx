@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ContactForm from "@/components/ContactForm";
@@ -15,7 +14,7 @@ import RoleTyper from "@/components/RoleTyper";
 import SiteNav from "@/components/SiteNav";
 import SkillIcon from "@/components/SkillIcon";
 import SkillsExplorer from "@/components/SkillsExplorer";
-import { featuredProjects, heroRoles, languages, profile } from "@/data/portfolio";
+import { featuredProjects, heroRoles, profile } from "@/data/portfolio";
 
 /** Position in a staggered animation; read by the CSS as --i. */
 const order = (index: number) => ({ "--i": index }) as CSSProperties;
@@ -77,35 +76,6 @@ export default function Home() {
 
         <section id="about" className="container section about-layout">
           <PlayerCard />
-          <div className="panel profile-card" data-reveal>
-            <Image
-              src={profile.image}
-              alt={profile.name}
-              width={400}
-              height={400}
-              sizes="220px"
-              className="profile-image"
-            />
-            <dl className="profile-details">
-              <div>
-                <dt>Operator</dt>
-                <dd>{profile.name}</dd>
-              </div>
-              <div>
-                <dt>Role</dt>
-                <dd>{profile.role}</dd>
-              </div>
-              <div>
-                <dt>Email</dt>
-                <dd>{profile.email}</dd>
-              </div>
-              <div>
-                <dt>Status</dt>
-                <dd className="status-open">Open to work</dd>
-              </div>
-            </dl>
-          </div>
-
           <div data-reveal style={order(1)}>
             <h2 className="section-title">About me</h2>
             <p className="about-lead">I build software that solves real problems.</p>
@@ -119,16 +89,6 @@ export default function Home() {
                 engineer and delivering meaningful, high-quality solutions.
               </p>
             </PhoneFold>
-
-            <h3 className="mini-title languages-title">Languages</h3>
-            <ul className="language-list">
-              {languages.map((language) => (
-                <li key={language.name}>
-                  <span>{language.name}</span>
-                  <span className="text-cyan">{language.level}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
