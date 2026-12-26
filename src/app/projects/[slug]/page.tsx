@@ -1,87 +1,157 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { featuredProjects } from "@/data/portfolio";
+import type { CSSProperties } from "react";
+import ProjectCover from "@/components/ProjectCover";
 import ProjectGalleryCarousel from "@/components/ProjectGalleryCarousel";
-import { use } from "react";
+import RevealOnScroll from "@/components/RevealOnScroll";
+import SiteNav from "@/components/SiteNav";
+import { featuredProjects, profile } from "@/data/portfolio";
+
+type ProjectPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+/** Position in a staggered animation; read by the CSS as --i. */
+const order = (index: number) => ({ "--i": index }) as CSSProperties;
 
 export function generateStaticParams() {
   return featuredProjects.map((project) => ({ slug: project.slug }));
 }
 
-export default function ProjectPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = use(params);
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+  const { slug } = await params;
   const project = featuredProjects.find((item) => item.slug === slug);
+  return project ? { title: `${project.title} | ${profile.name}`, description: project.summary } : {};
+}
+
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { slug } = await params;
+  const index = featuredProjects.findIndex((item) => item.slug === slug);
+  const project = featuredProjects[index];
 
   if (!project) {
     notFound();
   }
 
-  const galleryImages = project.gallery && project.gallery.length > 0 ? project.gallery : [project.image];
+  const story = [
+    { title: "Problem", text: project.problem },
+    { title: "Solution", text: project.solution },
+    { title: "Challenge", text: project.challenge },
+    { title: "What I learned", text: project.lesson },
+  ];
+
+  const count = featuredProjects.length;
+  const neighbours = [
+    { label: "< Previous", project: featuredProjects[(index + count - 1) % count] },
+    { label: "Next >", project: featuredProjects[(index + 1) % count] },
+  ];
 
   return (
-    <main className="min-h-screen bg-[#262627] text-slate-100">
-      <div className="mx-auto flex max-w-5xl flex-col gap-10 px-6 py-16 lg:px-8 lg:py-24">
-        <Link href="/" className="text-sm text-sky-300 transition hover:text-sky-200">
-          ← Back to portfolio
-        </Link>
+    <>
+      <SiteNav />
+      <RevealOnScroll key={slug} />
 
-        <section className="rounded-3xl border border-white/10 bg-[#262627] p-8 shadow-2xl shadow-sky-950/20">
-          <p className="text-sm uppercase tracking-[0.35em] text-slate-500">Case study</p>
-          <h1 className="mt-3 text-4xl font-semibold text-white">{project.title}</h1>
-          <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">{project.description}</p>
-        </section>
-
-        <ProjectGalleryCarousel
-          title={project.title}
-          slug={project.slug}
-          images={galleryImages}
-          variant={project.slug === "pos-toko-app" ? "mobile" : "default"}
-        />
-
-        <section className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-3xl border border-white/10 bg-[#262627] p-8">
-            <h2 className="text-xl font-semibold text-white">Problem</h2>
-            <p className="mt-3 text-sm leading-7 text-slate-400">{project.problem}</p>
-          </div>
-          <div className="rounded-3xl border border-white/10 bg-[#262627] p-8">
-            <h2 className="text-xl font-semibold text-white">Solution</h2>
-            <p className="mt-3 text-sm leading-7 text-slate-400">{project.solution}</p>
-          </div>
-        </section>
-
-        <section className="rounded-3xl border border-white/10 bg-[#262627] p-8">
-          <div className="flex flex-wrap gap-2">
-            {project.stack.map((item) => (
-              <span key={item} className="rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-sm text-sky-300">
-                {item}
-              </span>
+      <main className="case-study">
+        <div className="case-hero">
+          <div className="hero-grid" aria-hidden="true" />
+          <div className="hero-pixels" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, pixel) => (
+              <i key={pixel} style={order(pixel)} />
             ))}
           </div>
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <div>
-              <h3 className="text-lg font-semibold text-white">Challenges</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-400">{project.challenge}</p>
+
+          <header className="container case-header">
+            <Link href="/#projects" className="back-link">
+              &lt; Back to projects
+            </Link>
+            <h1 className="case-title">
+              <span className="sr-only">{project.title}</span>
+              {/* Letters drop in one by one; words stay whole when the line wraps. */}
+              <span aria-hidden="true">
+                {project.title.split(" ").map((word, wordIndex, words) => {
+                  const before = words.slice(0, wordIndex).join(" ").length;
+                  return (
+                    <span key={wordIndex} className="case-word">
+                      {[...word].map((letter, letterIndex) => (
+                        <i key={letterIndex} style={order(before + letterIndex)}>
+                          {letter}
+                        </i>
+                      ))}
+                    </span>
+                  );
+                })}
+              </span>
+            </h1>
+            <p className="case-description">{project.description}</p>
+            <div className="case-actions">
+              <div className="tag-row">
+                {project.stack.map((item) => (
+                  <span key={item} className="tag">
+                    {item}
+                  </span>
+                ))}
+              </div>
+              {project.repo ? (
+                <a href={project.repo} target="_blank" rel="noreferrer" className="btn btn-small btn-primary">
+                  View code
+                </a>
+              ) : (
+                <span className="case-private">Private client work</span>
+              )}
+              {project.live ? (
+                <a href={project.live} target="_blank" rel="noreferrer" className="btn btn-small">
+                  Open live demo
+                </a>
+              ) : null}
             </div>
-            <div>
-              <h3 className="text-lg font-semibold text-white">Lessons learned</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-400">{project.lesson}</p>
-            </div>
+          </header>
+        </div>
+
+        <div className="container">
+          <ProjectGalleryCarousel
+            key={slug}
+            title={project.title}
+            screens={project.gallery}
+            ratio={project.screenRatio}
+          />
+        </div>
+
+        <section className="container">
+          <h2 className="case-heading" data-reveal>
+            How it came together
+          </h2>
+          <ol className="story">
+            {story.map((step, stepIndex) => (
+              <li key={step.title} className="story-step" data-reveal="step" style={order(stepIndex)}>
+                <span className="story-marker" aria-hidden="true">
+                  {stepIndex + 1}
+                </span>
+                <div className="panel story-card">
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="story-result" data-reveal>
+            <h3>Result</h3>
+            <p>{project.impact}</p>
           </div>
         </section>
 
-        <section className="flex flex-wrap gap-3">
-          <a href={project.repo} target="_blank" rel="noreferrer" className="rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-400">
-            View repository
-          </a>
-          <a href={project.live} target="_blank" rel="noreferrer" className="rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10">
-            Open live demo
-          </a>
-        </section>
-      </div>
-    </main>
+        <nav className="container case-nav" aria-label="More projects">
+          {neighbours.map((neighbour) => (
+            <Link key={neighbour.label} href={`/projects/${neighbour.project.slug}`} className="panel case-nav-link">
+              <ProjectCover project={neighbour.project} sizes="260px" />
+              <span>
+                <small>{neighbour.label}</small>
+                {neighbour.project.title}
+              </span>
+            </Link>
+          ))}
+        </nav>
+      </main>
+    </>
   );
 }
