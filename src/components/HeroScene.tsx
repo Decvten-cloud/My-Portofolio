@@ -27,16 +27,14 @@ export default function HeroScene() {
     const scene = canvas?.parentElement;
     if (!canvas || !context || !scene) return;
 
-    // Coins, a score and a little buzz on phones, where the scene is taller too
-    const isPhone = window.matchMedia("(max-width: 720px)").matches;
     const runner = createRunner(context, sceneSkills, {
-      onScore:
-        isPhone && motionAllowed
-          ? (total, isVisitor) => {
-              setScore(total);
-              if (isVisitor) navigator.vibrate?.(12);
-            }
-          : undefined,
+      onScore: motionAllowed
+        ? (total, isVisitor) => {
+            setScore(total);
+            // A little buzz, on devices that can
+            if (isVisitor) navigator.vibrate?.(12);
+          }
+        : undefined,
     });
     runnerRef.current = runner;
 
@@ -100,9 +98,9 @@ export default function HeroScene() {
               if (event.detail === 0) runnerRef.current?.jump();
             }}
           />
-          <p className="scene-score" aria-hidden="true">
+          <div className="container scene-score" aria-hidden="true">
             <i key={score} /> x {score}
-          </p>
+          </div>
           <div className="container scene-controls">
             <span className="scene-hint" aria-hidden="true" />
             <button type="button" className="scene-pause" onClick={() => setIsPaused((paused) => !paused)}>

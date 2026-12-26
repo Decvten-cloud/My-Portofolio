@@ -101,7 +101,6 @@ main {
 .skill-pick,
 .skill-empty,
 .deck-dots,
-.scene-score,
 .contact-buttons {
   display: none;
 }
@@ -424,6 +423,28 @@ main {
   outline-offset: -6px;
 }
 
+/* On the right, because popped skill names scroll away to the left */
+.scene-score {
+  position: absolute;
+  inset: 0.4rem 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  font-family: var(--font-pixel);
+  font-size: 1.4rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.scene-score i {
+  width: 12px;
+  height: 18px;
+  background: #f5cf1d;
+  box-shadow: inset -3px 0 0 #b8860b;
+  animation: score-pop 180ms steps(3);
+}
+
 /* Sits on the soil under the runner */
 .scene-controls {
   position: absolute;
@@ -438,7 +459,7 @@ main {
 }
 
 .scene-hint::before {
-  content: "Press Space or click to jump";
+  content: "Press Space or click to jump and catch coins";
 }
 
 .scene-pause {
@@ -456,7 +477,7 @@ main {
 
 @media (hover: none) {
   .scene-hint::before {
-    content: "Tap to jump";
+    content: "Tap to jump and catch coins";
   }
 }
 
@@ -2110,28 +2131,8 @@ main {
   }
 
   .scene-score {
-    position: absolute;
-    top: 0.4rem;
-    left: 1.25rem;
-    display: flex;
-    align-items: flex-end;
-    gap: 0.4rem;
-    font-family: var(--font-pixel);
+    justify-content: flex-start;
     font-size: 1.2rem;
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  .scene-score i {
-    width: 12px;
-    height: 18px;
-    background: #f5cf1d;
-    box-shadow: inset -3px 0 0 #b8860b;
-    animation: score-pop 180ms steps(3);
-  }
-
-  .scene-hint::before {
-    content: "Tap to jump and catch coins";
   }
 
   /* Character card */
