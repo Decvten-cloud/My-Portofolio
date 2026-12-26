@@ -95,10 +95,7 @@ main {
 /* Pieces that only exist on phones; the last section of this file turns them on. */
 .is-phone-only,
 .nav-link svg,
-.player,
 .btn.fold-button,
-.skill-detail,
-.skill-pick,
 .skill-empty,
 .deck-dots,
 .contact-buttons {
@@ -533,45 +530,165 @@ main {
   gap: 4rem;
 }
 
-.profile-card {
-  padding: 1.5rem;
+/* Character card that leans towards the pointer */
+.player {
+  display: block;
+  perspective: 700px;
+  touch-action: pan-y;
 }
 
-.profile-image {
-  width: 100%;
-  height: auto;
+.player-card {
+  position: relative;
+  border-color: var(--cyan);
+  transform: rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg));
+  transition: transform 420ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.player-card[data-held] {
+  transition: transform 140ms ease-out;
+}
+
+/* A strip of light that slides across while the card is held */
+.player-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgb(53 208 224 / 0.28) 46%, rgb(61 220 132 / 0.22) 54%, transparent 62%);
+  background-position: var(--shine, 50%) 0;
+  background-size: 250% 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms;
+}
+
+.player-card[data-held]::after {
+  opacity: 1;
+}
+
+.player-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.35rem 0.9rem 0.45rem;
+  background: var(--cyan);
+  color: #04232a;
+  font-family: var(--font-pixel);
+  font-size: 1.05rem;
+}
+
+.player-status::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 0.45rem;
+  background: #04232a;
+}
+
+.player-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 0.9rem 0.7rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.player-main img {
+  flex: none;
+  width: 118px;
+  height: 118px;
   border: 2px solid var(--line);
 }
 
-.profile-details {
-  margin-top: 1rem;
-  font-size: 0.88rem;
+.player-name {
+  margin-bottom: 0.3rem;
+  font-family: var(--font-pixel);
+  font-size: 1.55rem;
+  line-height: 1.1;
 }
 
-.profile-details div {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block: 0.6rem;
-  border-bottom: 2px solid var(--line);
-}
-
-.profile-details div:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.profile-details dt {
+.player-place {
+  margin-top: 0.3rem;
   color: var(--muted);
 }
 
-.profile-details dd {
+.player-stats {
+  padding: 0 0.9rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.player-stats div {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 0.3rem;
+  border-top: 2px solid var(--line);
+}
+
+.player-stats dd {
+  display: grid;
+  grid-template-columns: auto 3.6rem;
+  align-items: center;
+  color: var(--cyan);
   text-align: right;
+}
+
+.player-blocks {
+  display: flex;
+  gap: 3px;
+}
+
+.player-blocks i {
+  width: 12px;
+  height: 12px;
+  background: var(--line);
+}
+
+.player-blocks i.is-full {
+  background: var(--green);
+}
+
+.player-email {
   overflow-wrap: anywhere;
 }
 
-.profile-details .status-open {
-  color: var(--green);
+/* Beside the text there is room for a large photo. */
+@media (min-width: 901px) {
+  .about-layout {
+    align-items: center;
+  }
+
+  .player {
+    perspective: 1500px; /* a taller card needs a softer angle */
+  }
+
+  .player-bar {
+    padding: 0.45rem 1.2rem 0.55rem;
+  }
+
+  .player-main {
+    display: block;
+    padding: 1.2rem 1.2rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .player-main img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+  }
+
+  .player-name {
+    font-size: 1.8rem;
+  }
+
+  .player-stats {
+    padding: 0 1.2rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .player-stats div {
+    padding-block: 0.45rem;
+  }
 }
 
 .about-lead {
@@ -585,23 +702,6 @@ main {
   max-width: 42rem;
   margin-top: 1.4rem;
   line-height: 1.9;
-}
-
-.mini-title {
-  margin-top: 2.2rem;
-  font-size: 1.4rem;
-}
-
-.language-list {
-  max-width: 42rem;
-  margin-top: 0.6rem;
-}
-
-.language-list li {
-  display: flex;
-  justify-content: space-between;
-  padding-block: 0.7rem;
-  border-bottom: 2px solid var(--line);
 }
 
 /* ---------- Skills ---------- */
@@ -656,6 +756,7 @@ main {
   background: var(--panel);
   border: 2px solid var(--line);
   font-size: 0.95rem;
+  position: relative;
   animation: tile-drop 420ms backwards;
   animation-delay: calc(var(--drop) * 32ms);
 }
@@ -682,6 +783,149 @@ main {
 .skill-chip svg {
   width: 39px;
   height: 39px;
+}
+
+.skill-tile.is-picked {
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.skill-tile.is-picked .skill-name {
+  color: #04232a;
+}
+
+/* Covers its tile, so the whole tile can be clicked */
+.skill-pick {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: pointer;
+}
+
+.skill-pick:focus-visible {
+  outline-offset: 1px;
+}
+
+/* The picked skill, and the projects it was used in */
+.skill-detail {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 5.9rem;
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--panel);
+  border: 2px solid var(--cyan);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.skill-detail .skill-chip {
+  width: 60px;
+  height: 60px;
+  animation: item-pop 260ms steps(5);
+}
+
+.skill-detail .skill-chip svg {
+  width: 52px;
+  height: 52px;
+}
+
+.skill-info {
+  min-width: 0;
+}
+
+.skill-detail strong {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.skill-kinds {
+  display: block;
+  color: var(--cyan);
+}
+
+.skill-kinds::first-letter {
+  text-transform: uppercase;
+}
+
+.skill-projects a {
+  padding-block: 0.7rem; /* a taller tap area */
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 3px;
+}
+
+.skill-projects a:not(:last-child)::after {
+  content: ",";
+}
+
+@media (min-width: 721px) {
+  .skill-detail {
+    gap: 1.4rem;
+    min-height: 7rem;
+    margin-top: 1.6rem;
+    padding: 1rem 1.4rem;
+    font-size: 0.95rem;
+  }
+
+  .skill-detail .skill-chip {
+    width: 75px;
+    height: 75px;
+  }
+
+  .skill-detail .skill-chip svg {
+    width: 65px;
+    height: 65px;
+  }
+
+  .skill-info {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+  }
+
+  .skill-detail strong {
+    font-size: 1.9rem;
+  }
+
+  .skill-projects {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--muted);
+  }
+
+  .skill-projects a {
+    padding: 0.35rem 0.9rem 0.45rem;
+    background: var(--panel-raised);
+    border: 2px solid var(--line);
+    color: var(--text);
+    font-family: var(--font-pixel);
+    font-size: 1.05rem;
+    text-decoration: none;
+  }
+
+  .skill-projects a:not(:last-child)::after {
+    content: none;
+  }
+
+  .skill-well {
+    margin-top: 0.9rem;
+  }
+}
+
+@media (min-width: 721px) and (hover: hover) {
+  .skill-projects a:hover {
+    border-color: var(--cyan);
+  }
 }
 
 /* ---------- Projects ---------- */
@@ -1795,9 +2039,8 @@ main {
     flex: none;
   }
 
-  .profile-card {
-    width: 100%;
-    max-width: 420px;
+  .player {
+    max-width: 460px;
   }
 
   .timeline-line {
@@ -2024,9 +2267,7 @@ main {
   }
 
   .nav-link.is-desktop-only,
-  .about-layout > .profile-card,
-  .languages-title,
-  .language-list,
+  .player-email,
   .contact-window {
     display: none;
   }
@@ -2135,127 +2376,14 @@ main {
     font-size: 1.2rem;
   }
 
-  /* Character card */
   .about-layout {
     gap: 2rem;
   }
 
   .player {
-    display: block;
-    perspective: 700px;
-    touch-action: pan-y;
+    max-width: none;
     user-select: none;
     -webkit-user-select: none;
-  }
-
-  .player-card {
-    position: relative;
-    border-color: var(--cyan);
-    transform: rotateX(var(--lean-x, 0deg)) rotateY(var(--lean-y, 0deg));
-    transition: transform 420ms cubic-bezier(0.3, 1.8, 0.5, 1);
-  }
-
-  .player-card[data-held] {
-    transition-duration: 80ms;
-  }
-
-  /* A strip of light that slides across while the card is held */
-  .player-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(105deg, transparent 38%, rgb(53 208 224 / 0.28) 46%, rgb(61 220 132 / 0.22) 54%, transparent 62%);
-    background-position: var(--shine, 50%) 0;
-    background-size: 250% 100%;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 200ms;
-  }
-
-  .player-card[data-held]::after {
-    opacity: 1;
-  }
-
-  .player-bar {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.35rem 0.9rem 0.45rem;
-    background: var(--cyan);
-    color: #04232a;
-    font-family: var(--font-pixel);
-    font-size: 1.05rem;
-  }
-
-  .player-status::before {
-    content: "";
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    margin-right: 0.45rem;
-    background: #04232a;
-  }
-
-  .player-main {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.9rem 0.9rem 0.7rem;
-    font-size: 0.85rem;
-    line-height: 1.5;
-  }
-
-  .player-main img {
-    flex: none;
-    width: 118px;
-    height: 118px;
-    border: 2px solid var(--line);
-  }
-
-  .player-name {
-    margin-bottom: 0.3rem;
-    font-family: var(--font-pixel);
-    font-size: 1.55rem;
-    line-height: 1.1;
-  }
-
-  .player-place {
-    margin-top: 0.3rem;
-    color: var(--muted);
-  }
-
-  .player-stats {
-    padding: 0 0.9rem 0.7rem;
-    font-size: 0.85rem;
-  }
-
-  .player-stats div {
-    display: flex;
-    justify-content: space-between;
-    padding-block: 0.3rem;
-    border-top: 2px solid var(--line);
-  }
-
-  .player-stats dd {
-    display: grid;
-    grid-template-columns: auto 3.6rem;
-    align-items: center;
-    color: var(--cyan);
-    text-align: right;
-  }
-
-  .player-blocks {
-    display: flex;
-    gap: 3px;
-  }
-
-  .player-blocks i {
-    width: 12px;
-    height: 12px;
-    background: var(--line);
-  }
-
-  .player-blocks i.is-full {
-    background: var(--green);
   }
 
   /* Folded parts. Only folded once scripts run, so nothing is out of reach without them. */
@@ -2305,53 +2433,6 @@ main {
     margin-top: 1rem;
   }
 
-  .skill-detail {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    min-height: 5.9rem;
-    margin-top: 0.9rem;
-    padding: 0.6rem 0.8rem;
-    background: var(--panel);
-    border: 2px solid var(--cyan);
-    font-size: 0.8rem;
-    line-height: 1.45;
-  }
-
-  .skill-detail .skill-chip {
-    width: 60px;
-    height: 60px;
-    animation: item-pop 260ms steps(5);
-  }
-
-  .skill-detail .skill-chip svg {
-    width: 52px;
-    height: 52px;
-  }
-
-  .skill-detail p {
-    min-width: 0;
-  }
-
-  .skill-detail p > * {
-    display: block;
-  }
-
-  .skill-detail strong {
-    font-family: var(--font-pixel);
-    font-size: 1.4rem;
-    font-weight: 500;
-    line-height: 1.15;
-  }
-
-  .skill-kinds {
-    color: var(--cyan);
-  }
-
-  .skill-kinds::first-letter {
-    text-transform: uppercase;
-  }
-
   .skill-well {
     margin-top: 0.6rem;
   }
@@ -2377,28 +2458,12 @@ main {
     border-style: dashed;
   }
 
-  .skill-tile.is-picked {
-    background: var(--cyan);
-    outline: 2px solid var(--cyan);
-  }
-
   .skill-tile:active .skill-chip {
     transform: scale(0.86);
   }
 
   .skill-name {
     display: none; /* the button carries the name */
-  }
-
-  .skill-pick {
-    position: absolute;
-    inset: 0;
-    display: block;
-    cursor: pointer;
-  }
-
-  .skill-pick:focus-visible {
-    outline-offset: 1px;
   }
 
   /* Project cartridges, one swipe each */
